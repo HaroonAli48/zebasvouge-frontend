@@ -1,0 +1,26 @@
+@import "tailwindcss";  
+
+.montserrat-italic{
+    font-family: "Montserrat",sans-serif;
+    font-weight: 500;
+    font-style: normal;
+}
+.tenor-sans-regular {
+  font-family: "Tenor Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+li hr{
+    transition: all 0.5s ease-in;
+    
+}
+li{
+    transition: all 0.5s ease-in-out;
+}
+li:hover hr{
+width: 100%;
+}
+li:hover{
+    transform: scale(105%);
+}
