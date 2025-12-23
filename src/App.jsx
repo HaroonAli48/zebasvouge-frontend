@@ -5,7 +5,7 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import HotSeller from "./pages/HotSeller";
 import Footer from "./components/Footer";
-import Login from "./pages/login";
+import Login from "./pages/Login";
 import Product from "./pages/Product";
 import Shiamnu from "./pages/Shiamnu";
 import { ToastContainer } from "react-toastify";
