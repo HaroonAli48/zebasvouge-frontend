@@ -23,7 +23,7 @@ const App = () => {
   return (
     <div className="  ">
       <Navbar />
-      <div className="mt-20 sm:mt-32 bg-zinc-50">
+      <div className="mt-30 sm:mt-40 bg-zinc-50">
         <AnimatePresence mode="wait">
           <Routes>
             <Route path="/" element={<Home />} />

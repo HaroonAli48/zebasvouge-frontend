@@ -16,69 +16,71 @@ const Hero = () => {
 
   const { backendUrl } = useContext(ShopContext);
 
-  const getImages = async () => {
-    try {
-      const response = await axios.get(backendUrl + "/api/images/latest");
-      console.log(response.data);
+ const [images, setImages] = useState([]);
 
-      if (response.data.success) {
-        setPic1(response.data.pic1);
-        console.log(response.data);
-      }
-    } catch (err) {
-      console.log(err);
-    }
+ const getImages = async () => {
+   try {
+     const response = await axios.get(backendUrl + "/api/images/latest");
 
-    useEffect(() => {
-      getImages();
-    }, []);
-  };
-  return (
-    <motion.div
-      className="flex justify-center items-center bg-white"
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, ease: "easeOut" }}
-    >
-      <motion.div
-        className="w-full"
-        initial={{ scale: 0.95, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 1.2, ease: "easeOut" }}
-      >
-        <Carousel
-          autoPlay
-          infiniteLoop
-          interval={3000}
-          showThumbs={false}
-          showStatus={false}
-          showArrows={false}
-          stopOnHover={false}
-          swipeScrollTolerance={50}
-          preventMovementUntilSwipeScrollTolerance={true}
-        >
-          {[1, 2, 3].map((num, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{
-                delay: index * 0.3,
-                duration: 1,
-                ease: "easeOut",
-              }}
-            >
-              <img
-                className="w-full h-[68vh] object-cover object-center rounded-xl shadow-lg"
-                src={assets.about_img}
-                alt={`Image ${num}`}
-              />
-            </motion.div>
-          ))}
-        </Carousel>
-      </motion.div>
-    </motion.div>
-  );
+     if (response.data.success) {
+       const { pic1, pic2, pic3 } = response.data.data;
+
+       setImages([pic1, pic2, pic3].filter(Boolean));
+     }
+   } catch (err) {
+     console.log(err);
+   }
+ };
+ useEffect(() => {
+   getImages();
+ }, []);
+ return (
+   <motion.div
+     className="flex justify-center items-center bg-white"
+     initial={{ opacity: 0, y: 50 }}
+     animate={{ opacity: 1, y: 0 }}
+     transition={{ duration: 1, ease: "easeOut" }}
+   >
+     <motion.div
+       className="w-full"
+       initial={{ scale: 0.95, opacity: 0 }}
+       animate={{ scale: 1, opacity: 1 }}
+       transition={{ duration: 1.2, ease: "easeOut" }}
+     >
+       <Carousel
+         autoPlay
+         infiniteLoop
+         interval={3000}
+         showThumbs={false}
+         showStatus={false}
+         showArrows={false}
+         stopOnHover={false}
+         swipeScrollTolerance={50}
+         preventMovementUntilSwipeScrollTolerance={true}
+       >
+         {images.map((image, index) => (
+           <motion.div
+             key={index}
+             initial={{ opacity: 0, scale: 1.05 }}
+             animate={{ opacity: 1, scale: 1 }}
+             transition={{
+               delay: index * 0.3,
+               duration: 1,
+               ease: "easeOut",
+             }}
+           >
+             <img
+               key={index}
+               src={image}
+               alt={`Hero ${index + 1}`}
+               className="w-full h-[70vh] object-cover object-center shadow-lg"
+             />
+           </motion.div>
+         ))}
+       </Carousel>
+     </motion.div>
+   </motion.div>
+ );
 };
 
 export default Hero;

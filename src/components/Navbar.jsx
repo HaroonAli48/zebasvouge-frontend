@@ -127,7 +127,7 @@ const Navbar = () => {
           className="flex items-center w-[62px] sm:w-[80px]"
         >
           <img
-            className="w-4 cursor-pointer sm:w-5"
+            className="w-4 cursor-pointer  sm:w-5"
             src={assets.search_icon}
             alt="search"
           />
@@ -153,7 +153,7 @@ const Navbar = () => {
               <img
                 src={assets.logo}
                 alt="Logo"
-                className="w-8 sm:w-12 transform scale-425 sm:scale-425 hover:scale-450 transition-transform duration-300"
+                className="logo dark:hidden w-8 sm:w-12 transform scale-425 sm:scale-425 hover:scale-450 transition-transform duration-300"
                 style={{ transformOrigin: "center center" }}
               />
             </div>
