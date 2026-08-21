@@ -10,7 +10,8 @@ import { ShopContext } from "../context/ShopContext";
 const Product = () => {
   const { id: productId } = useParams();
   const navigate = useNavigate();
-  const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const backendUrl =
+    import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
   const currency = "Rs";
   const [products, setProducts] = useState([]);
   const [productData, setProductData] = useState({});
@@ -67,7 +68,7 @@ const Product = () => {
           headers: {
             token,
           },
-        }
+        },
       );
       if (res.data.success) {
         toast.success("Review added!");
@@ -91,7 +92,7 @@ const Product = () => {
       const phoneNumber = "0";
       const message = `Hello, I want to customize the product: ${productData.name}`;
       const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-        message
+        message,
       )}`;
       window.open(whatsappURL, "_blank");
     }
@@ -118,11 +119,7 @@ const Product = () => {
       label: "Description",
       count: null,
     },
-    {
-      key: "reviews",
-      label: "Reviews",
-      count: productData.reviewCount || 0,
-    },
+
     {
       key: "size",
       label: "Size Chart",
@@ -275,15 +272,11 @@ const Product = () => {
         </div>
 
         {}
-        <div className="mt-8 min-h-[400px]">
+        <div className="mt-8">
           {activeTab === "description" && (
             <div className="animate-in fade-in-0 duration-300">
               <ProductDescription description={productData.description} />
             </div>
-          )}
-
-          {activeTab === "reviews" && (
-            <div className="animate-in fade-in-0 duration-300"></div>
           )}
 
           {activeTab === "size" && (
@@ -293,7 +286,10 @@ const Product = () => {
           )}
         </div>
       </div>
-      <RelatedComponents />
+      <RelatedComponents
+        category={productData.category}
+        subCategory={productData.subCategory}
+      />
     </div>
   );
 };

@@ -15,7 +15,8 @@ const Navbar = () => {
     useContext(ShopContext);
   const [open, setOpen] = useState(false);
   const toggleMenu = () => setMobileOpen((prev) => !prev);
-  const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const backendUrl =
+    import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
   const [heading, setHeading] = useState([]);
 
   const navItems = [

@@ -19,6 +19,8 @@ const RelatedComponents = ({ category, subCategory }) => {
       setRelated(productsCopy.slice(0, 5));
     }
   }, [products, category, subCategory]);
+  console.log(related, products, category, subCategory);
+  
 
   return (
     <div

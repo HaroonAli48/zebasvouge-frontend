@@ -10,7 +10,8 @@ const ShopContextProvider = (props) => {
   const currency = "PKR";
   const delivery_fee = 200;
   const [loading, setLoading] = useState(false);
-  const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const backendUrl =
+    import.meta.env.VITE_BACKEND_URL || "http://localhost:8080";
   const [search, setSearch] = useState("");
   const [products, setProducts] = useState([]);
   const [showSearch, setShowSearch] = useState(false);
@@ -52,7 +53,7 @@ const ShopContextProvider = (props) => {
           await axios.post(
             backendUrl + "/api/cart/update",
             { itemId, size, quantity },
-            { headers: { token } }
+            { headers: { token } },
           );
         } catch (error) {
           console.log(error);
@@ -71,7 +72,7 @@ const ShopContextProvider = (props) => {
           await axios.post(
             backendUrl + "/api/cart/update",
             { itemId, size, quantity },
-            { headers: { token } }
+            { headers: { token } },
           );
         } catch (error) {
           console.log(error);
@@ -112,7 +113,7 @@ const ShopContextProvider = (props) => {
       const response = await axios.post(
         backendUrl + "/api/cart/get",
         {},
-        { headers: { token } }
+        { headers: { token } },
       );
 
       if (response.data.success) {
@@ -200,7 +201,7 @@ const ShopContextProvider = (props) => {
         },
         {
           headers: { token },
-        }
+        },
       );
     } catch (error) {
       console.error(error);
